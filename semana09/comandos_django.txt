@@ -1,0 +1,10 @@
+--
+django-admin startproject NOMBRE_PROJECTO
+py manage.py startapp NOMBRE_APP
+py manage.py runserver
+
+py manage.py showmigrations
+py manage.py sqlmigrate TYPE NUMBER_MIGRATION
+py manage.py migrate
+py manage.py createsuperuser
+py manage.py makemigrations NOMBRE_APP --name NOMBRE_MIGRATION

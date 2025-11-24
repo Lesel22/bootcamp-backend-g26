@@ -1,0 +1,22 @@
+Se necesita una API para la gestion de Eventos y Participantes
+
+[X] CRUD completo de los eventos (nombre, fecha, lugar, descripción)
+[x] CRUD completo de los participantes (nombre, email)
+[x] Relación de muchos a muchos entre participantes y eventos (investigar)
+[x] Endpoint para agregar o quitar participantes de un evento (así mismo si el participante ya esta en el evento no permitir su registro de nuevo)
+[x] Endpoint para listar todos los participantes de un evento (/evento/<id>/participantes)
+[x] Endpoint para filtrar eventos por día (/eventos?fecha=)
+[x] Al endpoint anterior agregar otro query param para buscar por palabras (/eventos?search=)
+[x] A todas las tablas agregar campos automáticos (createdAt y updatedAt)
+
+Puntos adicionales
+[x] Agregar autenticación para que solo usuarios registrados puedan crear eventos
+[x] Agregar imagen al evento
+
+https://www.netlify.com/
+Netlify: SPA, unico html (host frontend)
+https://render.com/
+Render: 5 proyectos maximo (host backend)
+- bd-postgres
+https://www.namecheap.com/
+https://punto.pe/

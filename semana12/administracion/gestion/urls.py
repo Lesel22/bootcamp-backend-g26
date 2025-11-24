@@ -1,0 +1,24 @@
+from django.urls import path
+from .views import (GestionEventos,
+                    GestionEvento,
+                    GestionParticipante,
+                    GestionParticipantes,
+                    GestionParticipacion,
+                    crearParticipacion,
+                    GestionParticipaciones,
+                    obtenerParticipaciones,
+                    #registro
+                    )  
+from rest_framework_simplejwt.views import TokenObtainPairView
+
+urlpatterns = [ 
+    # path('registro/', registro),
+    # path('login/', TokenObtainPairView.as_view()),
+    path('eventos', GestionEventos.as_view()),
+    path('evento/<pk>', GestionEvento.as_view()),
+    path('participantes', GestionParticipantes.as_view()),
+    path('participante/<pk>', GestionParticipante.as_view()),
+    path('participaciones', crearParticipacion),
+    path('participacion/<pk>', GestionParticipacion.as_view()),
+    path('evento/<id>/participantes', obtenerParticipaciones)
+]

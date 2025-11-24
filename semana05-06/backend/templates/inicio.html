@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block titulo %}
+Inicio Flask
+{% endblock titulo %}
+
+{% block contenido %}
+<p>Hola a todos desde flask! {{nombre or "NO HAY GRUPO"}}</p>
+{% if data %}
+<table class="min-w-full border border-gray-200 text-sm">
+        <thead class="bg-gray-100">
+            <th class="px-4 py-2 text-left font-semibold text-gray-700">id</th>
+            <th class="px-4 py-2 text-left font-semibold text-gray-700">nombre</th>
+            <th class="px-4 py-2 text-left font-semibold text-gray-700">edad</th>
+        </thead>
+        <tbody>
+            {# https://jinja.palletsprojects.com/en/stable/templates/#for #}
+            {% for registro in data %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-2 border-t">{{ registro.id }}</td>
+                    <td class="px-4 py-2 border-t">{{ registro.nombre }}</td>
+                    <td class="px-4 py-2 border-t">{{ registro.edad }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% else %}
+<span>No hay data que mostrar</span>
+{% endif %}
+
+{% if categorias %}
+<table class="min-w-full border border-gray-200 text-sm">
+        <thead class="bg-gray-100">
+            <th class="px-4 py-2 text-left font-semibold text-gray-700">id</th>
+            <th class="px-4 py-2 text-left font-semibold text-gray-700">nombre</th>
+            <th class="px-4 py-2 text-left font-semibold text-gray-700">orden</th>
+            <th class="px-4 py-2 text-left font-semibold text-gray-700">estado</th>
+        </thead>
+        <tbody>
+            {# https://jinja.palletsprojects.com/en/stable/templates/#for #}
+            {% for categoria in categorias %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-2 border-t">{{ categoria.id }}</td>
+                    <td class="px-4 py-2 border-t">{{ categoria.nombre }}</td>
+                    <td class="px-4 py-2 border-t">{{ categoria.orden }}</td>
+                    <td class="px-4 py-2 border-t {{'bg-red-100' if categoria.deletedAt else None}}">{{ "ELIMINADO" if categoria.deletedAt else "HABILITADO"}}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% else %}
+<span>No hay data que mostrar</span>
+{% endif %}
+
+
+{% endblock contenido %}
+
